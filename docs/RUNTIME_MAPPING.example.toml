@@ -1,0 +1,27 @@
+# PythonRAG 运行时映射配置示例
+# 用于解决运行时数据依赖问题
+
+# 工厂函数返回类型映射
+[factory_returns]
+# 函数名 = 返回类型或类型映射
+"getSphereBaseBySphereNo" = "SphereBase"
+"getGlobalBase" = "GlobalBase"
+
+# 数据表映射
+[data_tables]
+# 数据表变量名 = 映射文件路径
+"SD.data" = "config/sd_data.json"
+"const.sphereDict" = "config/sphere_dict.json"
+
+# 或者直接定义映射
+[data_tables.inline]
+"const.sphereDict" = { "1001" = "SpaceSphere", "1002" = "EarthSphere", "1003" = "WaterSphere" }
+
+# 命名模式映射
+[naming_patterns]
+# 如果 sphereName = "SpaceSphere"，查找 SpaceSphere.py
+"sphereName" = "{sphereName}.py"
+
+# 模块查找路径
+[module_paths]
+"sphere" = ["game/spheres/", "entities/spheres/"]
